@@ -40,45 +40,7 @@ Each arm consists of a 3-DOF planar manipulator governed by:
 
 ## 🕹 Control Architecture
 
-The high-level control scheme is organized into a hierarchical multi-loop control system:
-
-```
-                  +----------------------------------------------+
-                  |           Desired Trajectory Generator       |
-                  |     [x_d(t), y_d(t), theta_d(t)] & derivatives|
-                  +----------------------+-----------------------+
-                                         |
-                                         v
-+-----------------------+     +--------------------+     +------------------------+
-|  Adaptive Parameter   |<--->|  Adaptive Sliding  |---->| Force Allocation &     |
-| Estimation (m,dx,dy,I)|     | Mode Controller    |     | Contact Point (s1, s2) |
-+-----------------------+     +--------------------+     | Optimization (GD)      |
-                                                         +-----------+------------+
-                                                                     | u_d (Desired Forces)
-                                                                     v
-+---------------------------------------------------------------------------------+
-|                         Hybrid Force/Position Controller                        |
-|                                                                                 |
-|  +-----------------------------+               +-----------------------------+  |
-|  |   Robot 1 Impedance Loop    |               |   Robot 2 Impedance Loop    |  |
-|  |     + Force Integrator      |               |     + Force Integrator      |  |
-|  +--------------+--------------+               +--------------+--------------+  |
-+-----------------|---------------------------------------------|-----------------+
-                  | u1 (Torque)                                 | u2 (Torque)
-                  v                                             v
-        +-------------------+                         +-------------------+
-        |  Robot 1 System   |                         |  Robot 2 System   |
-        +---------+---------+                         +---------+---------+
-                  |                                             |
-                  +---------------------+-----------------------+
-                                        |  Contact Forces (n1, n2)
-                                        v
-                            +-----------------------+
-                            |     Rigid Payload     |
-                            |   Algebraic System    |
-                            |       (A x = b)       |
-                            +-----------------------+
-```
+![Control Architecture](Control_Architecture.png)
 
 ### High-Level Controller (Object Layer)
 1. **Adaptive Sliding Surface**:
